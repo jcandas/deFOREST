@@ -28,12 +28,14 @@ methods.stop_parallel_pool = @stop_parallel_pool;
 
 % =========================================================================
 tstart=tic;
-if parameters.gen>0.5
-    generate
-end
+
 
 parameters = methods.initialization();
 methods.initialize_parallel_pool(parameters);
+
+if parameters.gen>0.5
+    generate
+end
 
 [bitmap_and_datemap] = subregion_loop(parameters,methods);
 fprintf("Model fitted on entire region\n");

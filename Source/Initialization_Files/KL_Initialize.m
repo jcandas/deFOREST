@@ -36,7 +36,7 @@ else
     filename_size = 'full';
 end
 
-o_end='_time_mean_truncaaa';
+o_end='_time_mean_trunc';
 
 filename_out = [filenames.dir_data_out, ...
     'AnomalySeq2', ...

@@ -5,9 +5,6 @@ function [bitmap_and_datemap] = fit(height_indices,width_indices,visual,radar,fo
 
 processed_data = fit_hmm_on_single_subregion(parameters,methods,subregion.combined_data,forestmask_subregion);
 
-%transition_count(processed_data(:,:,:,1),processed_data(:,:,:,4))
-distribution(visual,processed_data(:,:,:,4),parameters)
-
 processed_data_struct=struct('combined_data',processed_data);
        
 [accumulated_data,~] = methods.accumulate_classes(parameters,processed_data_struct);

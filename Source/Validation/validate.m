@@ -4,6 +4,11 @@ HMM_input_path='/projectnb/multifusion/Projects/Code/Organized_Code/Data/Input/H
 radar_output_path='/projectnb/multifusion/Projects/Code/Organized_Code/Data/Output/RF/';
 KL_output_path='/projectnb/multifusion/Projects/Code/Organized_Code/Data/Output/KL/';
 
+radar=matfile([radar_output_path,'filtered_radar_data_c_1000_c2_10_single_2_test_x0.mat']);
+optical=matfile([KL_output_path,'AnomalySeq2_s2_full_maxtime_71_numEigen_29_fill_flag_1_time_mean_trunc.mat']);
+forest=load([HMM_input_path,'forestmask.mat']);
+
+
 number_of_workers=1;
 
 K=1;
@@ -24,19 +29,6 @@ start=1;
 days=load([HMM_input_path,'s1_days.mat']);
 days=days.days(start:end);
 save([val_input_path,'s1_days_T.mat'],'days','-v7.3');
-
-%radar=matfile([radar_output_path,'s1_smoothed.mat']);
-%radar=matfile([radar_output_path,'filtered_radar_data_c_1000_c2_10_pcg_combined_all.mat']);
-radar=matfile([radar_output_path,'filtered_radar_data_c_1000_c2_10_single_2_test_x0.mat']);
-
-%optical=matfile([KL_output_path,'AnomalySeq_sentinel2_evi_old_full_maxtime_71_numEigen_29.mat']);
-%optical=matfile([KL_output_path,'AnomalySeq_s2_full_maxtime_71_numEigen_29.mat']);
-%optical=matfile([KL_output_path,'AnomalySeq2_s2_full_maxtime_71_numEigen_29_fill_flag_1.mat']);
-%optical=matfile([KL_output_path,'AnomalySeq2_s2_full_maxtime_71_numEigen_29_fill_flag_0_NA2.mat']);
-%optical=matfile([KL_output_path,'AnomalySeq2_s2_full_maxtime_71_numEigen_29_fill_flag_1_time_mean_trunc.mat']);
-optical=matfile([KL_output_path,'AnomalySeq2_s2_full_maxtime_71_numEigen_29_fill_flag_1_time_mean_trunc.mat']);
-
-forest=load([HMM_input_path,'forestmask.mat']);
 output=[];
 
 for i=1:1000

@@ -35,8 +35,8 @@ parameters.maxtime=0;
 parameters.n_frames_to_confirm_class = 10;
 %--------------------------------------------------------------------------
 %% Subregion options
-parameters.subregion_height = 100;%461;
-parameters.subregion_width  = 100;%611;
+parameters.subregion_height = 400;%461;
+parameters.subregion_width  = 400;%611;
 
 %--------------------------------------------------------------------------
 %% Additional Options 
